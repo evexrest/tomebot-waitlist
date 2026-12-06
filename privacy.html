@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050507">
+<title>Tomebot waitlist privacy</title>
+<meta name="description" content="What the Tomebot waitlist keeps, and how to remove your address.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="doc">
+  <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="#90abfe" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+    <rect x="2.70" y="2.70" width="18.6" height="18.6" rx="2.2" transform="rotate(0 12 12)"/>
+    <rect x="4.41" y="4.41" width="15.19" height="15.19" rx="1.8" transform="rotate(15 12 12)"/>
+    <rect x="5.80" y="5.80" width="12.4" height="12.4" rx="1.47" transform="rotate(30 12 12)"/>
+    <rect x="6.94" y="6.94" width="10.12" height="10.12" rx="1.2" transform="rotate(45 12 12)"/>
+    <rect x="7.87" y="7.87" width="8.27" height="8.27" rx="0.98" transform="rotate(60 12 12)"/>
+  </svg>
+  <h1>Waitlist privacy</h1>
+  <p class="label">Last updated 2026-12-06</p>
+
+  <h2>What we keep</h2>
+  <p>Only the email address you type in, and the time you added it. We don't store your name, internet address or device details.</p>
+
+  <h2>Why</h2>
+  <p>To email you once when Tomebot is ready. We don't use it for anything else, and we never sell or share it.</p>
+
+  <h2>Where it is kept</h2>
+  <p>In a database hosted by Supabase, our database host (<a href="https://supabase.com/privacy">Supabase's privacy policy</a>). These pages are hosted by GitHub Pages (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). Like any website, their servers see your internet address when your browser connects, under their own policies.</p>
+
+  <h2>Who can read it</h2>
+  <p>Only us. These pages can add an address to the list or take one off, but they can't read the list.</p>
+
+  <h2>How long we keep it</h2>
+  <p>Until the launch email has gone out. Then we delete the list. You can remove your address sooner, below.</p>
+
+  <h2>No tracking</h2>
+  <p>No cookies, analytics or ads. The only script here sends the address you type when you press a button.</p>
+
+  <h2>Remove my address</h2>
+  <div class="join">
+    <form id="form" novalidate data-action="leave_waitlist" data-done="Done. If that address was on the waitlist, it isn't anymore.">
+      <div class="field">
+        <label class="sr-only" for="email">Email address to remove</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+      </div>
+      <button id="submit" type="submit">Remove</button>
+    </form>
+    <p id="msg" class="msg" aria-live="polite" tabindex="-1"></p>
+  </div>
+
+  <p class="back"><a href="./">Back to Tomebot</a></p>
+</main>
+<script src="waitlist.js"></script>
+</body>
+</html>

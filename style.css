@@ -1,0 +1,177 @@
+:root {
+  color-scheme: dark;
+  --bg: #050507;
+  --text: #f5f5f7;
+  --muted: #a1a1aa;
+  --quiet: #8b8b94;
+  --accent: #90abfe;
+  --error: #ff9a9a;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    radial-gradient(900px 640px at 50% 46%, rgba(92, 112, 255, 0.13), transparent 72%),
+    radial-gradient(140% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55)),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+  button { transition: none; }
+}
+.logo { width: 72px; height: 72px; margin-bottom: 24px; }
+h1 {
+  margin: 0 0 14px;
+  font-size: clamp(48px, 14vw, 72px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.label {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.message {
+  margin: 44px 0 0;
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text);
+}
+.message span { display: block; color: var(--muted); }
+.support {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.join { width: 100%; margin-top: 36px; }
+form { display: flex; gap: 10px; }
+form[hidden] { display: none; }
+.field { flex: 1; min-width: 0; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+input[type="email"] {
+  width: 100%;
+  height: 52px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+input[type="email"]::placeholder { color: var(--quiet); }
+button {
+  flex: none;
+  height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: #0b0b10;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  cursor: pointer;
+  box-shadow: 0 10px 40px rgba(144, 171, 254, 0.18);
+  transition: opacity 150ms ease;
+}
+button:hover { opacity: 0.9; }
+button:disabled { opacity: 0.6; cursor: default; }
+input[type="email"]:focus-visible,
+button:focus-visible,
+a:focus-visible,
+.msg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.msg {
+  margin: 0;
+  min-height: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.msg:not(:empty) { margin-top: 14px; }
+.msg.error { color: var(--error); }
+.msg.done {
+  margin-top: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.fine {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.fine a:hover { color: var(--text); }
+@media (max-width: 520px) {
+  body { padding: 40px 16px; }
+  form { flex-direction: column; }
+  button { width: 100%; }
+}
+.doc { max-width: 600px; text-align: left; align-items: stretch; }
+.doc .logo { width: 40px; height: 40px; margin-bottom: 20px; }
+.doc h1 { font-size: clamp(32px, 9vw, 44px); margin-bottom: 8px; }
+.doc h2 { margin: 28px 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.012em; }
+.doc p { margin: 0 0 10px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+.doc p.label { margin: 0; font-size: 12px; color: var(--quiet); }
+.doc a { color: var(--text); text-underline-offset: 2px; }
+.doc .join { margin-top: 12px; }
+.doc .msg.done { font-size: 16px; }
+.back { margin-top: 40px; font-size: 14px; }

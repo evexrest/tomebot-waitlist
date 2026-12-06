@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050507">
+<title>Tomebot</title>
+<meta name="description" content="Tomebot is a Mac menu bar app. You save posts to try later, and it tries them for you. Join the waitlist.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="#90abfe" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+    <rect x="2.70" y="2.70" width="18.6" height="18.6" rx="2.2" transform="rotate(0 12 12)"/>
+    <rect x="4.41" y="4.41" width="15.19" height="15.19" rx="1.8" transform="rotate(15 12 12)"/>
+    <rect x="5.80" y="5.80" width="12.4" height="12.4" rx="1.47" transform="rotate(30 12 12)"/>
+    <rect x="6.94" y="6.94" width="10.12" height="10.12" rx="1.2" transform="rotate(45 12 12)"/>
+    <rect x="7.87" y="7.87" width="8.27" height="8.27" rx="0.98" transform="rotate(60 12 12)"/>
+  </svg>
+  <h1>Tomebot</h1>
+  <p class="label">Tries what you save</p>
+  <p class="message"><span>You save things to try later.</span>Tomebot tries them for you.</p>
+  <p class="support">It researches the post, checks anything it would install, and gets the work ready on your Mac. It never submits, sends, pays or signs up for you. Mac only.</p>
+
+  <div class="join">
+    <form id="form" novalidate data-action="join_waitlist" data-done="You're on the list. We'll email you when Tomebot is ready.">
+      <div class="field">
+        <label class="sr-only" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+      </div>
+      <div class="hp" aria-hidden="true"><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
+      <button id="submit" type="submit">Join the waitlist</button>
+    </form>
+    <p id="msg" class="msg" aria-live="polite" tabindex="-1"></p>
+  </div>
+  <p class="fine">One email when it's ready. Nothing else. <a href="privacy.html">Privacy</a></p>
+</main>
+<script src="waitlist.js"></script>
+</body>
+</html>
